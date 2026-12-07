@@ -57,12 +57,60 @@ h2{font:800 clamp(28px,4.5vw,42px)/1.05 Fraunces,Georgia,serif;margin:0 0 6px;te
     <div class="dia3d" id="dia3d" aria-hidden="true"></div>
     <h1 style="margin:0"><div class="big" id="big" aria-label="Ecosistema DIA"></div></h1>
     <p class="byline">de <b>Ariel Cóceres</b></p>
-    <p class="sub">Un ecosistema de aprendizaje nacido en El Colorado, Formosa: apps, juegos educativos, humanos digitales, series y libros que unen la inteligencia artificial con nuestro monte, nuestra lengua y nuestra gente. Gratis, abierto y para aprender jugando.</p>
+    <p class="sub">Un ecosistema de aprendizaje desde Formosa: apps, juegos educativos, humanos digitales, series y libros que unen la inteligencia artificial con nuestro monte, nuestra lengua y nuestra gente. Gratis, abierto y para aprender jugando.</p>
     <nav class="pill" aria-label="Secciones">
-      <a href="#educacion">Educación</a><a href="#juegos">Juegos</a><a href="#humanos">Humanos digitales</a><a href="#web">Web y blog</a><a href="#youtube">YouTube</a><a href="#redes">Redes</a><a href="#clases">Clases y libros</a>
+      <a href="#buscar">Buscar</a><a href="#educacion">Educación</a><a href="#juegos">Juegos</a><a href="#humanos">Humanos digitales</a><a href="#web">Web y blog</a><a href="#youtube">YouTube</a><a href="#redes">Redes</a><a href="#clases">Clases y libros</a>
     </nav>
   </div>
 </header>
+
+<style>
+.buscar{padding:clamp(24px,4vw,48px) max(5vw,16px) 8px;background:var(--bg)}
+.sbox{max-width:860px;margin:0 auto;padding:clamp(18px,3vw,28px);border-radius:26px;background:var(--card);border:1px solid var(--line);box-shadow:0 24px 60px -30px #000c}
+.sbox h2{font-size:clamp(24px,4vw,34px)}
+.sbox h2 span{color:var(--soft);font:400 16px/1.4 "Atkinson Hyperlegible",sans-serif;display:block;margin-top:6px}
+.modes{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 12px}
+.modes button{min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:700 15px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.modes button[aria-pressed=true]{background:var(--cel);color:#04121f;border-color:transparent}
+.field{position:relative}
+.field svg{position:absolute;left:16px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:var(--soft);pointer-events:none}
+#q{width:100%;min-height:58px;padding:12px 48px 12px 50px;border-radius:18px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:400 18px "Atkinson Hyperlegible",sans-serif}
+#q:focus{outline:none;border-color:var(--cel);box-shadow:0 0 0 4px color-mix(in srgb,var(--cel) 25%,transparent)}
+#q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+#qx{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:12px;background:transparent;color:var(--soft);font-size:22px;cursor:pointer;display:none}
+.ideas{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ideas button{min-height:36px;padding:6px 12px;border-radius:999px;border:1px dashed var(--line);background:transparent;color:var(--soft);font:400 14px "Atkinson Hyperlegible",sans-serif;cursor:pointer}
+.ideas button:hover{color:var(--ink);border-style:solid}
+#rmsg{margin:16px 0 8px;color:var(--soft);font-size:15px;min-height:1.4em}
+#res{display:grid;gap:10px}
+.hit{display:flex;gap:14px;align-items:center;text-decoration:none;padding:12px 14px;border-radius:16px;background:var(--bg2);border:1px solid var(--line);transition:transform .15s,border-color .15s}
+.hit:hover,.hit:focus-visible{transform:translateX(4px);border-color:var(--cel);outline:none}
+.hit i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#04121f;background:var(--cel)}
+.hit i.enl{background:var(--amb)}
+.hit b{display:block;font-size:17px}
+.hit small{display:block;color:var(--soft);font-size:14px}
+.hit em{margin-left:auto;font-style:normal;font-weight:700;color:var(--cel);white-space:nowrap}
+@media(max-width:480px){.hit{padding:12px}.hit em{font-size:0}.hit em::after{content:'→';font-size:20px}}
+.hit mark{background:color-mix(in srgb,var(--amb) 40%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+</style>
+<section class="buscar" id="buscar">
+  <div class="sbox">
+    <h2>Buscador del ecosistema<span>Escribí lo que buscás: un tema, un juego, una materia o una red. Solo busca en mis páginas y enlaces.</span></h2>
+    <div class="modes" role="group" aria-label="Qué buscar">
+      <button type="button" data-m="todo" aria-pressed="true">Buscar todo</button>
+      <button type="button" data-m="paginas" aria-pressed="false">Buscar páginas</button>
+      <button type="button" data-m="enlaces" aria-pressed="false">Buscar enlaces</button>
+    </div>
+    <div class="field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="Por ejemplo: gramática, cielo, ética, YouTube…" aria-label="Buscar en el Ecosistema DIA" aria-controls="res">
+      <button id="qx" type="button" aria-label="Borrar la búsqueda">×</button>
+    </div>
+    <div class="ideas" id="ideas" aria-label="Ideas para buscar"></div>
+    <p id="rmsg" role="status" aria-live="polite"></p>
+    <div id="res"></div>
+  </div>
+</section>
 
 <style>
 .quote{text-align:center;padding:clamp(34px,6vw,72px) max(6vw,18px)}
@@ -234,6 +282,76 @@ const RED=[
  {t:'IA El Colorado',e:emb('clases',C.ver),l:[['yt','YouTube','https://www.youtube.com/@iaelcolorado'],['ig','Instagram','https://www.instagram.com/ia_el_colorado26']]},
  {t:'AnarcoEfemérides',e:emb('libro',C.roj),l:[['yt','YouTube','https://youtube.com/@anarcoefemerides'],['tt','TikTok','https://www.tiktok.com/@anarcoefemerides'],['ig','Instagram','https://www.instagram.com/anarcoefemerides'],['fb','Facebook','https://www.facebook.com/share/1ARSPsJDk7/']]}];
 document.getElementById('redesg').innerHTML=RED.map(r=>`<div class="red tilt"><h3>${r.e}${esc(r.t)}</h3><div class="chips">${r.l.map(([k,n,u])=>`<a class="chip" href="${esc(u)}" target="_blank" rel="noopener"><i style="background:${NI[k][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">${NI[k][1]}</svg></i>${esc(n)}</a>`).join('')}</div></div>`).join('');
+
+// ===== Buscador: solo las páginas y enlaces de esta página =====
+{
+const nrm=x=>String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ@. ]+/g,' ');
+const stem=w=>w.length>4&&w.endsWith('es')?w.slice(0,-2):w.length>3&&w.endsWith('s')?w.slice(0,-1):w;
+const KW={
+ 'Cuerpo por Dentro':'cuerpo humano organos biologia ciencias naturales salud anatomia corazon medicina',
+ 'Cielo DIA':'cielo astronomia planetas luna estrellas constelaciones realidad aumentada espacio universo celular',
+ 'El Pizarrón Sintáctico':'sintaxis gramatica oracion analisis sintactico lengua sujeto predicado escuela',
+ 'Gramática I y II':'gramatica lengua morfologia sintaxis profesorado catedra materia',
+ 'Caminá El Colorado':'realidad mixta camara cuerpo caminar historia pueblo el colorado juego movimiento',
+ 'Los Guardianes de Formosa':'videojuego juego fabulas animales ambiente multijugador dialex mele tatubot ferdy verbologo yaguarete naturaleza serie',
+ 'El Pombero Gramatical':'pombero pomberito gramatica leyenda juego lengua mitos',
+ 'El Unabomber Formoseño':'unabomber policial detective sociolinguistica discurso lectura literatura libro novela juego',
+ 'TatuBot':'tatu robot fauna flora geografia formosa ciencias sociales naturales juego animales',
+ 'Ethos':'etica filosofia cartas dilemas valores juego moral',
+ 'Rescate Humano':'etica inteligencia artificial datos personales privacidad tablero juego derechos',
+ 'Nadie dijo eso':'noticias falsas fake news citas pensamiento critico desinformacion verificar',
+ 'DIALEX':'detective inteligencia artificial humano digital agente voz conversar chat',
+ 'TatuBot, el agente':'tatubot agente humano digital voz conversar fauna rios rutas localidades chat',
+ 'DIA, Didáctica con IA':'dia didactica inteligencia artificial web pagina inicio aplicaciones programas',
+ 'Blog de Ariel Cóceres':'blog escritos reflexiones articulos textos ariel coceres',
+ 'Las Aventuras de Dialex':'serie videos dialex tecnologia episodios',
+ 'Ariel Cóceres':'canal videos clases proyectos musica didactica',
+ 'Pedí una clase':'clases tutorias talleres cursos conferencias capacitacion formulario docente aprender profesor',
+ 'Pedí un libro':'libros comprar leer novelas poemas cuentos fabulas formulario lectura'};
+const IDX=[];
+for(const [g,list] of Object.entries(D)){
+  for(const x of list){
+    const enlace=g==='yt';
+    IDX.push({t:x.t,d:x.d,u:x.u,tag:g==='cta'?'Formulario':x.g,kind:enlace?'enlaces':'paginas',k:(KW[x.t]||'')+(enlace?' youtube canal video redes':' pagina app repositorio')});
+  }
+}
+for(const r of RED) for(const [k,n,u] of r.l){
+  IDX.push({t:`${r.t} en ${n}`,d:'Seguinos en '+n+'.',u,tag:n,kind:'enlaces',k:`${n} redes sociales seguir ${k==='yt'?'youtube canal video':''} ${k==='ig'?'instagram fotos reels':''} ${k==='tt'?'tiktok videos':''} ${k==='fb'?'facebook':''} ${k==='gh'?'github codigo repositorios':''} ${k==='bl'?'blog escritos':''}`});
+}
+for(const it of IDX){it.T=nrm(it.t).split(' ').filter(Boolean);it.G=nrm(it.tag).split(' ').filter(Boolean);it.K=nrm(it.k+' '+it.d).split(' ').filter(Boolean).map(stem)}
+const lev=(a,b)=>{if(Math.abs(a.length-b.length)>2)return 9;const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+const hitW=(q,words,exact,fuzzy)=>{let best=0;for(const w of words){if(w===q)return exact;if(q.length>=3&&w.startsWith(q))best=Math.max(best,exact*0.8);else if(q.length>=4&&w.includes(q))best=Math.max(best,exact*0.5);else if(fuzzy&&q.length>=4&&lev(q,w)<=(q.length>6?2:1))best=Math.max(best,exact*0.4)}return best};
+let mode='todo';
+const sc=(it,qs)=>{let s=0,all=true;for(const q of qs){const v=Math.max(hitW(q,it.T,6,true),hitW(q,it.G,4,true),hitW(q,it.K,3,true));if(!v)all=false;s+=v}return s+(all&&qs.length>1?4:0)};
+const FEAT=['DIA, Didáctica con IA','Los Guardianes de Formosa','Cielo DIA','Pedí una clase'];
+const show=(list,msg)=>{
+  document.getElementById('rmsg').textContent=msg;
+  document.getElementById('res').innerHTML=list.map(it=>`<a class="hit" href="${esc(it.u)}" target="_blank" rel="noopener"><i class="${it.kind==='enlaces'?'enl':''}" aria-hidden="true">${it.kind==='enlaces'?'↗':'◆'}</i><span><b>${esc(it.t)}</b><small>${esc(it.tag)} · ${esc(it.d)}</small></span><em>Abrir →</em></a>`).join('');
+};
+const run=()=>{
+  const raw=document.getElementById('q').value;
+  document.getElementById('qx').style.display=raw?'block':'none';
+  const pool=IDX.filter(it=>mode==='todo'||it.kind===mode);
+  const qs=nrm(raw).split(' ').filter(w=>w.length>1&&!['de','la','el','los','las','en','un','una','y','con','para','por','del','que','mis','mi'].includes(w)).map(stem);
+  if(!qs.length){show(pool.filter(it=>FEAT.includes(it.t)).concat(pool.filter(it=>!FEAT.includes(it.t))).slice(0,4),mode==='enlaces'?'Algunos de mis enlaces para empezar:':'Para empezar, te recomiendo:');return}
+  const ranked=pool.map(it=>({it,s:sc(it,qs)})).filter(r=>r.s>0).sort((a,b)=>b.s-a.s);
+  if(ranked.length){show(ranked.slice(0,8).map(r=>r.it),`${ranked.length===1?'Encontré 1 resultado':'Encontré '+ranked.length+' resultados'} para «${raw.trim()}»:`);return}
+  // siempre hay respuesta: lo más parecido por letras compartidas
+  const tri=w=>{const s=' '+w+' ',o=new Set();for(let i=0;i<s.length-2;i++)o.add(s.slice(i,i+3));return o};
+  const qt=tri(qs.join(' '));
+  const near=pool.map(it=>{const ht=tri([...it.T,...it.K].join(' '));let c=0;for(const x of qt)if(ht.has(x))c++;return{it,s:c}}).sort((a,b)=>b.s-a.s).slice(0,3).map(r=>r.it);
+  show(near,`No encontré «${raw.trim()}» tal cual, pero esto es lo más parecido:`);
+};
+const q=document.getElementById('q');
+q.addEventListener('input',run);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const a=document.querySelector('#res .hit');if(a){e.preventDefault();a.focus()}}});
+document.getElementById('qx').addEventListener('click',()=>{q.value='';run();q.focus()});
+document.querySelectorAll('.modes button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));q.placeholder=mode==='enlaces'?'Por ejemplo: Instagram, TikTok, YouTube, Guardianes…':mode==='paginas'?'Por ejemplo: gramática, cielo, ética, juegos…':'Por ejemplo: gramática, cielo, ética, YouTube…';run();q.focus()}));
+const IDEAS=['gramática','juegos','ética','cielo','cuerpo humano','humanos digitales','YouTube','Instagram','libros','clases'];
+document.getElementById('ideas').innerHTML=IDEAS.map(w=>`<button type="button">${esc(w)}</button>`).join('');
+document.querySelectorAll('#ideas button').forEach(b=>b.addEventListener('click',()=>{q.value=b.textContent;run();q.focus()}));
+run();
+}
 // Nombre en relieve: capas de texto apiladas en Z
 const big=document.getElementById('big');let h='';
 for(let i=0;i<10;i++){const top=i===9;h+=`<span class="l" aria-hidden="true" style="transform:translateZ(${i*2}px);color:${top?'var(--ink)':`color-mix(in srgb,var(--vio) ${25+i*6}%,#020b16)`}">${top?'Ecosistema <span style="color:var(--cel)">DIA</span>':'Ecosistema DIA'}</span>`}
