@@ -237,7 +237,7 @@ const fig=(k,c='')=>`<div class="obj fig ${c}" aria-hidden="true"><img src="${IM
 const C={cel:'#38bdf8',amb:'#f59e0b',vio:'#a78bfa',ver:'#34d399',roj:'#f87171'};
 const D={
  edu:[
-  {t:'Kururú',d:'El sapo que cuenta el tiempo y los ríos de Formosa: pronóstico a 15 días, mapa 3D de 24 localidades y respuestas por voz.',u:GH('kururu'),e:pic('kururu'),g:'Nuevo'},
+  {t:'Kururú',d:'El sapo que cuenta el tiempo y los ríos de Formosa: pronóstico a 15 días, mapa 3D de 24 localidades y la función Inundación, paso a paso.',u:GH('kururu'),e:pic('kururu'),g:'Nuevo'},
   {t:'Cuerpo por Dentro',d:'Un viaje por los órganos y sistemas del cuerpo humano.',u:GH('cuerpopordentro'),e:emb('cuerpo',C.roj),g:'App'},
   {t:'Cielo DIA',d:'Planetas, la Luna, constelaciones y agujeros negros con la cámara del celular.',u:GH('cielo-dia'),e:emb('cielo',C.amb),g:'Realidad aumentada'},
   {t:'El Pizarrón Sintáctico',d:'Analizador sintáctico con la notación de la escuela argentina.',u:GH('El_Pizarr-n_Sint-ctico'),e:emb('piza',C.ver),g:'Gramática'},
@@ -295,7 +295,7 @@ document.getElementById('redesg').innerHTML=RED.map(r=>`<div class="red tilt"><h
 const nrm=x=>String(x).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9ñ@. ]+/g,' ');
 const stem=w=>w.length>4&&w.endsWith('es')?w.slice(0,-2):w.length>3&&w.endsWith('s')?w.slice(0,-1):w;
 const KW={
- 'Kururú':'kururu sapo clima tiempo pronostico lluvia calor temperatura rios paraguay bermejo pilcomayo parana inundacion creciente altura mapa localidades geografia formosa voz ciencias',
+ 'Kururú':'kururu sapo clima tiempo pronostico lluvia calor temperatura rios paraguay bermejo pilcomayo parana inundacion creciente crecida evacuados barrios clorinda altura mapa localidades geografia formosa voz ciencias',
  'Cuerpo por Dentro':'cuerpo humano organos biologia ciencias naturales salud anatomia corazon medicina',
  'Cielo DIA':'cielo astronomia planetas luna estrellas constelaciones realidad aumentada espacio universo celular',
  'El Pizarrón Sintáctico':'sintaxis gramatica oracion analisis sintactico lengua sujeto predicado escuela',
